@@ -1,0 +1,56 @@
+server:
+#  rabbitmq:
+#    host: "localhost"
+#    port: 5672
+#    username: "guest"
+#    password: "guest"
+  port: 9090
+
+spring:
+  profiles:
+    active: default
+  config:
+    import: optional:configserver:${CONFIG_SERVICE_URL:http://localhost:9997}
+  application:
+    name: camera
+  datasource:
+    url: jdbc:h2:mem:cameradb
+  h2:
+    console:
+      enabled: true
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+  cloud:
+    config:
+      enabled: true
+    discovery:
+      enabled: true
+  autoconfigure:
+    exclude: org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+  endpoint:
+    health:
+      show-details: always
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${DISCOVERY_SERVICE_URL:http://localhost:8761/eureka}
+  instance:
+    prefer-ip-address: true
+    hostname: localhost
+
+build:
+  version: 1.0
+
+author:
+  name: Med Louay Foudhaili
+  email: loueyfoudhaili1@gmail.com
+

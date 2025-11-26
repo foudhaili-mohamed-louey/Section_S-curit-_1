@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: "configserver"
+  profiles:
+    active: git
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/foudhaili-mohamed-louey/config-repo
+          default-label: main
+          clone-on-start: true
+
+server:
+  port: 9997
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+
+rabbitmq:
+  host: "localhost"
+  port: 5672
+  username: "guest"
+  password: "guest"
